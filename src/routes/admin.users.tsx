@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Shield, Trash2 } from "lucide-react";
+import { AdminHeading, adminHead } from "@/components/admin/Shared";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+export const Route = createFileRoute("/admin/users")({ head: () => adminHead("مدیران"), component: Users });
+function Users() {
+  const [list, setList] = useState([{ name: "پوریا نورزاده", phone: "۰۹۱۲••••۴۵۶۷", super: true }, { name: "سارا محمدی", phone: "۰۹۱۹••••۱۲۳۴", super: false }, { name: "علی رضایی", phone: "۰۹۳۵••••۶۷۸۹", super: false }]); const [open, setOpen] = useState(false);
+  return <><AdminHeading title="مدیران و دسترسی‌ها" text="سوپرادمین می‌تواند مدیران جدید تعریف کند و دسترسی آن‌ها را مدیریت کند." action="مدیر جدید" onAction={() => setOpen(true)} /><div className="space-y-4">{list.map((u) => <div key={u.phone} className="flex items-center gap-4 rounded-2xl bg-card p-5"><div className="grid size-12 shrink-0 place-items-center rounded-xl bg-secondary text-accent"><Shield /></div><div className="min-w-0 flex-1"><h2 className="font-bold">{u.name}</h2><p className="mt-1 text-sm text-muted-foreground" dir="ltr">{u.phone}</p></div><span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">{u.super ? "سوپرادمین" : "ادمین"}</span>{!u.super && <Button variant="ghost" size="icon" aria-label={`حذف مدیر ${u.name}`} onClick={() => setList(list.filter((x) => x.phone !== u.phone))}><Trash2 className="text-destructive" /></Button>}</div>)}</div><Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogHeader><DialogTitle>تعریف مدیر جدید</DialogTitle></DialogHeader><form className="space-y-4" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); setList([...list, { name: String(f.get("name") ?? ""), phone: String(f.get("phone") ?? ""), super: false }]); setOpen(false); }}><Input required name="name" placeholder="نام و نام خانوادگی" aria-label="نام مدیر" /><Input required name="phone" placeholder="شماره موبایل" aria-label="شماره موبایل مدیر" dir="ltr" /><div className="rounded-xl bg-muted p-4 text-sm text-muted-foreground">دسترسی به محصولات، سفارش‌ها، محتوا و نسخه‌ها</div><Button className="w-full">افزودن مدیر</Button></form></DialogContent></Dialog></>;
+}

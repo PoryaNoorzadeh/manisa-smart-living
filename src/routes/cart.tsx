@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Page } from "@/components/site/Layout";
@@ -25,13 +26,13 @@ function Cart() {
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_380px]">
             <div className="space-y-4">
               {lines.map((l) => (
-                <div key={l.slug} className="grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-4 rounded-[2rem] bg-card p-4">
-                  <img src={l.product.image} alt="" className="size-20 rounded-2xl object-cover" />
-                  <div className="min-w-0"><div className="truncate font-extrabold">{l.product.name}</div><div className="mt-1 text-sm text-muted-foreground">{toman(l.product.price)}</div></div>
-                  <div className="flex items-center gap-2 rounded-2xl bg-muted p-1">
-                    <button onClick={() => setQty(l.slug, l.qty + 1)} className="grid size-9 place-items-center rounded-xl bg-card" aria-label="افزایش"><Plus className="size-4" /></button>
+                <div key={l.slug} className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-4 rounded-[2rem] bg-card p-4">
+                  <img src={l.product.image} alt="" className="size-16 rounded-2xl object-cover sm:size-20" />
+                  <div className="min-w-0"><div className="font-extrabold">{l.product.name}</div><div className="mt-1 text-sm text-muted-foreground">{toman(l.product.price)}</div></div>
+                  <div className="col-span-2 flex w-fit items-center gap-2 rounded-2xl bg-muted p-1 sm:col-span-1">
+                    <Button variant="presentation" onClick={() => setQty(l.slug, l.qty + 1)} className="grid size-9 place-items-center rounded-xl bg-card" aria-label="افزایش"><Plus className="size-4" /></Button>
                     <span className="w-6 text-center font-bold">{fa(l.qty)}</span>
-                    <button onClick={() => setQty(l.slug, l.qty - 1)} className="grid size-9 place-items-center rounded-xl bg-card" aria-label="کاهش">{l.qty === 1 ? <Trash2 className="size-4 text-destructive" /> : <Minus className="size-4" />}</button>
+                    <Button variant="presentation" onClick={() => setQty(l.slug, l.qty - 1)} className="grid size-9 place-items-center rounded-xl bg-card" aria-label="کاهش">{l.qty === 1 ? <Trash2 className="size-4 text-destructive" /> : <Minus className="size-4" />}</Button>
                   </div>
                 </div>
               ))}
@@ -39,7 +40,7 @@ function Cart() {
             <aside className="h-fit rounded-[2rem] bg-card p-6">
               <div className="flex justify-between text-muted-foreground"><span>جمع کالاها</span><span>{toman(total)}</span></div>
               <div className="mt-3 flex justify-between text-muted-foreground"><span>هزینه ارسال</span><span>رایگان</span></div>
-              <div className="mt-5 flex justify-between border-t border-border pt-5 text-xl font-black"><span>مبلغ قابل پرداخت</span><span>{toman(total)}</span></div>
+              <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-lg font-black"><span>مبلغ قابل پرداخت</span><span>{toman(total)}</span></div>
               <Link to="/checkout" className="mt-6 flex h-14 items-center justify-center rounded-2xl bg-primary font-bold text-primary-foreground hover:bg-accent">ادامه و پرداخت</Link>
             </aside>
           </div>

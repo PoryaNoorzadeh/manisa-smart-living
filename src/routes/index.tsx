@@ -26,34 +26,21 @@ function Index() {
   return (
     <Page>
       {/* hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-6">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-night text-primary-foreground">
-          <img src={images.hero} alt="خانه هوشمند مانیسا" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-          <div className="absolute inset-0 bg-linear-to-l from-primary via-primary/70 to-transparent" />
-          <div className="relative grid gap-10 px-8 py-20 md:grid-cols-2 md:px-14 md:py-28">
+      <section className="pt-6">
+        <div className="relative overflow-hidden bg-primary text-primary-foreground">
+          <img src={images.hero} alt="خانه هوشمند مانیسا" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-75" />
+          <div className="absolute inset-0 bg-linear-to-l from-primary/90 via-primary/45 to-transparent" />
+          <div className="relative mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-20">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-sm backdrop-blur"><span className="size-2 animate-pulse rounded-full bg-teal" />نسل جدید خانه هوشمند ایرانی</span>
-              <h1 className="mt-6 text-5xl font-black leading-[1.25] md:text-7xl">خانه‌ای که<br /><span className="text-brand">شما را می‌شناسد</span></h1>
-              <p className="mt-6 max-w-lg text-lg leading-9 text-primary-foreground/75">با مانیسا چراغ‌ها، پرده‌ها و همه وسیله‌های خانه را از یک اپلیکیشن ساده کنترل کنید؛ از هر جای دنیا.</p>
-              <div className="mt-10 flex flex-wrap gap-3">
+              <h1 className="mt-5 text-6xl font-black leading-[1.2] md:text-8xl">مانیسا<span className="mt-3 block text-3xl font-bold text-teal md:text-5xl">خانه‌ای که<br className="md:hidden" /> شما را می‌شناسد</span></h1>
+              <p className="mt-5 max-w-lg text-base leading-8 text-primary-foreground/85 md:text-lg break-words">با مانیسا چراغ‌ها، پرده‌ها و همه وسیله‌های خانه را از یک اپلیکیشن ساده کنترل کنید؛ از هر جای دنیا.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/products" className="inline-flex h-14 items-center gap-2 rounded-2xl bg-brand px-7 font-bold text-primary shadow-glow transition hover:scale-[1.02]">مشاهده محصولات<ArrowLeft className="size-5" /></Link>
                 <Link to="/about" className="inline-flex h-14 items-center rounded-2xl border border-primary-foreground/25 px-7 font-bold backdrop-blur transition hover:bg-primary-foreground/10">آشنایی با مانیسا</Link>
               </div>
             </div>
-            <div className="hidden items-end justify-end md:flex">
-              <div className="w-72 rounded-[2rem] border border-primary-foreground/15 bg-card/95 p-5 text-foreground shadow-2xl backdrop-blur">
-                <div className="flex items-center justify-between"><span className="text-sm text-muted-foreground">پذیرایی</span><span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">۴ وسیله</span></div>
-                <div className="mt-4 space-y-3">
-                  {[["چراغ سقفی", true], ["نور مخفی", true], ["پرده", false]].map(([n, on]) => (
-                    <div key={n as string} className="flex items-center justify-between rounded-2xl bg-muted p-3">
-                      <span className="font-bold">{n}</span>
-                      <span className={`flex h-7 w-12 items-center rounded-full p-1 ${on ? "justify-start bg-accent" : "justify-end bg-border"}`}><span className="size-5 rounded-full bg-card" /></span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 rounded-2xl bg-brand p-4 text-primary"><div className="text-xs font-bold opacity-80">سناریو فعال</div><div className="mt-1 text-lg font-black">شب بخیر 🌙</div></div>
-              </div>
-            </div>
+
           </div>
         </div>
       </section>
@@ -96,8 +83,8 @@ function Index() {
 
       {/* products */}
       <section className="mx-auto mt-24 max-w-7xl px-6">
-        <div className="flex items-end justify-between gap-4">
-          <div><span className="font-bold text-accent">فروشگاه</span><h2 className="mt-2 text-4xl font-black">محصولات پرطرفدار</h2></div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><span className="font-bold text-accent">فروشگاه</span><h2 className="mt-2 text-2xl font-black md:text-4xl">محصولات پرطرفدار</h2></div>
           <Link to="/products" className="flex items-center gap-1 font-bold text-accent">همه محصولات<ArrowLeft className="size-4" /></Link>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{products.map((p) => <ProductCard key={p.slug} p={p} />)}</div>

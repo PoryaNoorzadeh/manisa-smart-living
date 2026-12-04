@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, ShieldCheck, Truck, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
@@ -30,7 +31,7 @@ function Detail() {
               <div>{p.compareAt && <div className="text-muted-foreground line-through">{toman(p.compareAt)}</div>}<div className="text-3xl font-black">{toman(p.price)}</div></div>
               <span className="text-sm text-muted-foreground">موجودی: {fa(p.stock)} عدد</span>
             </div>
-            <button onClick={() => { add(p.slug); toast.success("به سبد خرید اضافه شد"); }} className="mt-6 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground transition hover:bg-accent">افزودن به سبد خرید</button>
+            <Button variant="presentation" onClick={() => { add(p.slug); toast.success("به سبد خرید اضافه شد"); }} className="mt-6 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground transition hover:bg-accent">افزودن به سبد خرید</Button>
           </div>
           <div className="mt-6 grid grid-cols-3 gap-3 text-center text-sm text-muted-foreground">
             {[[Truck, "ارسال سریع"], [ShieldCheck, "۲ سال گارانتی"], [RefreshCw, "آپدیت رایگان"]].map(([I, t]) => { const Icon = I as typeof Truck; return <div key={t as string} className="flex flex-col items-center gap-2"><Icon className="size-6 text-accent" />{t as string}</div>; })}

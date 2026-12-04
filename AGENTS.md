@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application presentation
+- Keep this phase client-only with sample data and React state; no real authentication, ordering, or payment calls until explicitly requested.
+- Keep the public shell shared and admin presentation separate; both consume the same semantic theme.
+- Keep release-management screens as demo presentation only; no public device-update or download endpoints until the device protocol is supplied.

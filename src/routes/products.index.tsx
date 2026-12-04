@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Page, PageHero } from "@/components/site/Layout";
@@ -17,7 +18,7 @@ function Products() {
     <Page>
       <PageHero eyebrow="فروشگاه" title="محصولات مانیسا" text="تجهیزاتی با طراحی مینیمال و کیفیت ساخت بالا که در کنار هم یک خانه هوشمند کامل می‌سازند." />
       <section className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap gap-2">{cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2.5 font-bold transition ${c === cat ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"}`}>{c}</button>)}</div>
+        <div className="flex flex-wrap gap-2">{cats.map((c) => <Button variant="presentation" key={c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2.5 font-bold transition ${c === cat ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"}`}>{c}</Button>)}</div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
       </section>
     </Page>

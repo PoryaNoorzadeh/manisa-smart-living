@@ -1,0 +1,5 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AdminHeading, adminHead } from "@/components/admin/Shared";
+import { Mail } from "lucide-react";
+export const Route = createFileRoute("/admin/messages")({ head: () => adminHead("پیام‌ها"), component: Messages });
+function Messages() { return <><AdminHeading title="پیام‌های دریافتی" text="درخواست‌های مشاوره و پیام‌های تماس با ما" /><div className="space-y-4">{[{ name: "مریم حسینی", date: "امروز، ۱۰:۳۲", text: "سلام، برای هوشمندسازی یک آپارتمان ۱۵۰ متری مشاوره می‌خواستم. ممنون می‌شوم با من تماس بگیرید.", phone: "۰۹۱۲••••۷۸۹۰" }, { name: "حامد موسوی", date: "دیروز، ۱۶:۴۵", text: "آیا کلیدهای هوشمند شما روی قوطی‌های استاندارد نصب می‌شوند؟ برای یک پروژه ساختمانی نیاز داریم.", phone: "۰۹۳۵••••۱۲۳۴" }].map((m) => <div key={m.name} className="rounded-2xl bg-card p-6"><div className="flex items-center gap-3"><Mail className="size-5 text-accent" /><h2 className="flex-1 font-bold">{m.name}</h2><span className="text-xs text-muted-foreground">{m.date}</span></div><p className="mt-4 leading-8 text-muted-foreground">{m.text}</p><p className="mt-4 text-sm font-bold">{m.phone}</p></div>)}</div></>; }

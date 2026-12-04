@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { toast } from "sonner";
@@ -27,7 +28,7 @@ function Contact() {
             <div className="space-y-2"><Label htmlFor="cp">شماره موبایل</Label><Input id="cp" required dir="ltr" className="h-12 rounded-xl" /></div>
             <div className="space-y-2 sm:col-span-2"><Label htmlFor="cm">پیام شما</Label><Textarea id="cm" required rows={6} className="rounded-xl" /></div>
           </div>
-          <button className="mt-6 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground hover:bg-accent">ارسال پیام</button>
+          <Button variant="presentation" className="mt-6 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground hover:bg-accent">ارسال پیام</Button>
         </form>
       </section>
     </Page>

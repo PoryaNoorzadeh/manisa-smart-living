@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -20,7 +21,7 @@ export function ProductCard({ p }: { p: Product }) {
             {p.compareAt && <div className="text-xs text-muted-foreground line-through">{toman(p.compareAt)}</div>}
             <div className="font-extrabold">{toman(p.price)}</div>
           </div>
-          <button onClick={() => { add(p.slug); toast.success("به سبد خرید اضافه شد"); }} className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground transition hover:bg-accent" aria-label="افزودن به سبد"><Plus className="size-5" /></button>
+          <Button variant="presentation" onClick={() => { add(p.slug); toast.success("به سبد خرید اضافه شد"); }} className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground transition hover:bg-accent" aria-label="افزودن به سبد"><Plus className="size-5" /></Button>
         </div>
       </div>
     </div>

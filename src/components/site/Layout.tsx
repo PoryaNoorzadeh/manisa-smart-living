@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { ShoppingBag, User, Menu, X, Instagram, Send, Phone, Mail, MapPin } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -33,7 +34,7 @@ export function Header() {
           <Link to={user ? "/admin" : "/login"} className="hidden h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:opacity-90 sm:flex">
             <User className="size-4" />{user ? "پنل مدیریت" : "ورود"}
           </Link>
-          <button className="grid size-11 place-items-center rounded-full bg-muted md:hidden" onClick={() => setOpen(!open)} aria-label="منو">{open ? <X className="size-5" /> : <Menu className="size-5" />}</button>
+          <Button variant="presentation" className="grid size-11 place-items-center rounded-full bg-muted md:hidden" onClick={() => setOpen(!open)} aria-label="منو">{open ? <X className="size-5" /> : <Menu className="size-5" />}</Button>
         </div>
       </div>
       {open && (

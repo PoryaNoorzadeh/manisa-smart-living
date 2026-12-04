@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CheckCircle2, CreditCard } from "lucide-react";
@@ -36,7 +37,7 @@ function Checkout() {
           </div>
           <h2 className="mt-8 text-xl font-black">روش پرداخت</h2>
           <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-accent bg-secondary p-4"><CreditCard className="size-6 text-accent" /><div><div className="font-bold">پرداخت اینترنتی</div><div className="text-sm text-muted-foreground">با تمامی کارت‌های عضو شتاب</div></div></div>
-          <button disabled={lines.length === 0} className="mt-8 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground hover:bg-accent disabled:opacity-50">پرداخت {toman(total)}</button>
+          <Button variant="presentation" disabled={lines.length === 0} className="mt-8 h-14 w-full rounded-2xl bg-primary font-bold text-primary-foreground hover:bg-accent disabled:opacity-50">پرداخت {toman(total)}</Button>
         </form>
         <aside className="h-fit space-y-3 rounded-[2rem] bg-card p-6">
           <h3 className="font-black">خلاصه سفارش</h3>
